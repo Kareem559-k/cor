@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical AI Assistant (Static HTML)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .rtl { direction: rtl; }
+    .card { @apply bg-white rounded-2xl p-6 shadow-md; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50">
+  <div id="app" class="min-h-screen">
+    <!-- Header -->
+    <header class="flex items-center justify-between px-6 py-4 bg-white/60 backdrop-blur-sm">
+      <div class="flex items-center gap-4">
+        <div class="bg-blue-600 p-3 rounded-full text-white flex items-center justify-center">
+          <!-- simple stethoscope icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 12v3m0 0a3 3 0 003 3h0a3 3 0 003-3V7a5 5 0 10-10 0v8a3 3 0 003 3z" />
+          </svg>
+        </div>
+        <div>
+          <h1 id="title" class="text-xl font-bold">Medical AI Assistant</h1>
+          <p id="subtitle" class="text-sm text-gray-600">Intelligent Health Analysis</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <select id="lang" class="px-3 py-2 rounded-full border" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ar">العربية</option>
+        </select>
+        <button id="getStarted" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full">Get Started →</button>
+      </div>
+    </header>
+
+    <!-- Pages container -->
+    <main id="pages" class="container mx-auto px-6 py-8">
+      <!-- Home Page -->
+      <section id="homePage">
+        <div class="text-center mb-10">
+          <h2 id="welcome" class="text-4xl font-extrabold mb-3">Welcome to Medical AI Assistant</h2>
+          <p id="description" class="text-lg text-gray-600 max-w-2xl mx-auto">Advanced AI-powered health analysis for symptoms and skin conditions</p>
+          <div class="mt-6">
+            <button id="toChoose" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg rounded-full shadow">Get Started <span class="ml-2">→</span></button>
+          </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="mb-12">
+          <h3 id="featuresTitle" class="text-2xl font-bold text-center mb-8">Features</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card text-center">
+              <div class="text-3xl mb-3">🧠</div>
+              <h4 id="feat1" class="font-semibold">Symptom Analysis</h4>
+              <p id="feat1Desc" class="text-gray-600 mt-2">Describe your symptoms in natural language and get AI-powered insights</p>
+            </div>
+            <div class="card text-center">
+              <div class="text-3xl mb-3">❤️</div>
+              <h4 id="feat2" class="font-semibold">Skin Analysis</h4>
+              <p id="feat2Desc" class="text-gray-600 mt-2">Upload images of skin conditions for detailed AI analysis</p>
+            </div>
+            <div class="card text-center">
+              <div class="text-3xl mb-3">🌐</div>
+              <h4 id="feat3" class="font-semibold">Multilingual Support</h4>
+              <p id="feat3Desc" class="text-gray-600 mt-2">Full support for English and Arabic languages</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- How It Works -->
+        <div class="mb-8">
+          <h3 id="howItWorks" class="text-2xl font-bold text-center mb-6">How It Works</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div class="p-4">
+              <div class="rounded-full bg-blue-600 text-white w-12 h-12 flex items-center justify-center mx-auto mb-3">1</div>
+              <h5 id="step1" class="font-semibold">Describe Symptoms</h5>
+              <p id="step1Desc" class="text-gray-600 mt-2">Tell us about your symptoms in your own words</p>
+            </div>
+            <div class="p-4">
+              <div class="rounded-full bg-green-600 text-white w-12 h-12 flex items-center justify-center mx-auto mb-3">2</div>
+              <h5 id="step2" class="font-semibold">AI Analysis</h5>
+              <p id="step2Desc" class="text-gray-600 mt-2">Our AI analyzes your input using medical knowledge</p>
+            </div>
+            <div class="p-4">
+              <div class="rounded-full bg-purple-600 text-white w-12 h-12 flex items-center justify-center mx-auto mb-3">3</div>
+              <h5 id="step3" class="font-semibold">Get Insights</h5>
+              <p id="step3Desc" class="text-gray-600 mt-2">Receive detailed analysis and recommendations</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <strong id="disclaimerTitle">Important Notice</strong>
+            <p id="disclaimerText" class="text-sm text-yellow-700 mt-2">This tool is for informational purposes only and does not replace professional medical advice. Always consult with healthcare professionals for medical concerns.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Choose Page -->
+      <section id="choosePage" class="hidden">
+        <div class="text-center mb-8">
+          <h2 id="chooseTitle" class="text-3xl font-bold mb-2">Choose Analysis Type</h2>
+          <p id="chooseDesc" class="text-gray-600">Select the type of medical analysis you need</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div class="card cursor-pointer hover:scale-105 transition" id="cardSymptoms">
+            <div class="text-center">
+              <div class="text-4xl mb-3">🧠</div>
+              <h3 id="cardSymTitle" class="text-xl font-semibold">Analyze Symptoms</h3>
+              <p id="cardSymDesc" class="text-gray-600 mt-2">Describe your symptoms and get AI-powered insights</p>
+              <div class="mt-4">
+                <button id="toSymptoms" class="bg-blue-600 text-white px-6 py-2 rounded-full">Analyze Symptoms →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card cursor-pointer hover:scale-105 transition" id="cardSkin">
+            <div class="text-center">
+              <div class="text-4xl mb-3">❤️</div>
+              <h3 id="cardSkinTitle" class="text-xl font-semibold">Analyze Skin</h3>
+              <p id="cardSkinDesc" class="text-gray-600 mt-2">Upload a photo of your skin condition for analysis</p>
+              <div class="mt-4">
+                <button id="toSkin" class="bg-green-600 text-white px-6 py-2 rounded-full">Analyze Skin →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-6">
+          <button id="backHome" class="px-6 py-2 rounded-full border">← Back to Home</button>
+        </div>
+      </section>
+
+      <!-- Symptoms Page -->
+      <section id="symptomsPage" class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <button id="symBack" class="mb-4 px-4 py-2 rounded-full border">← Back</button>
+          <div class="card">
+            <h3 class="text-2xl font-bold mb-2">Symptom Analyzer</h3>
+            <p class="text-gray-600 mb-4">Write your symptoms in Arabic or English (colloquial OK).</p>
+            <textarea id="symInput" rows="6" class="w-full p-3 border rounded-md" placeholder="e.g. sore throat, cough, fever"></textarea>
+            <div class="flex gap-3 mt-4">
+              <button id="symSubmit" class="bg-blue-600 text-white px-4 py-2 rounded-full">Analyze</button>
+              <button id="symClear" class="px-4 py-2 rounded-full border">Clear</button>
+            </div>
+            <div id="symResult" class="mt-6 hidden">
+              <h4 class="font-semibold">Analysis (simulated)</h4>
+              <div id="symResultContent" class="mt-2 text-gray-700 bg-gray-50 p-4 rounded-md"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skin Page -->
+      <section id="skinPage" class="hidden">
+        <div class="max-w-3xl mx-auto">
+          <button id="skinBack" class="mb-4 px-4 py-2 rounded-full border">← Back</button>
+          <div class="card">
+            <h3 class="text-2xl font-bold mb-2">Image Analyzer (Skin)</h3>
+            <p class="text-gray-600 mb-4">Upload an image to preview and get a simulated AI summary.</p>
+            <input id="imageInput" type="file" accept="image/*" />
+            <div id="previewWrap" class="mt-4 hidden">
+              <img id="preview" class="max-w-full rounded-md shadow-sm" alt="preview" />
+              <div id="imgAnalysis" class="mt-3 p-3 bg-gray-50 rounded-md hidden">
+                <strong>Analysis (simulated)</strong>
+                <p id="imgAnalysisText" class="mt-2 text-gray-700"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="text-center py-6 text-sm text-gray-600">© Medical AI Assistant — informational only</footer>
+  </div>
+
+  <script>
+    // Translations from the React app
+    const translations = {
+      en: {
+        title: 'Medical AI Assistant',
+        subtitle: 'Intelligent Health Analysis',
+        welcome: 'Welcome to Medical AI Assistant',
+        description: 'Advanced AI-powered health analysis for symptoms and skin conditions',
+        getStarted: 'Get Started',
+        nextPage: 'Next Page',
+        features: 'Features',
+        symptomAnalysis: 'Symptom Analysis',
+        symptomDesc: 'Describe your symptoms in natural language and get AI-powered insights',
+        skinAnalysis: 'Skin Analysis',
+        skinDesc: 'Upload images of skin conditions for detailed AI analysis',
+        multilingualSupport: 'Multilingual Support',
+        multilingualDesc: 'Full support for English and Arabic languages',
+        securePrivate: 'Secure & Private',
+        secureDesc: 'Your health data is protected with enterprise-grade security',
+        highAccuracy: 'High Accuracy',
+        accuracyDesc: 'Advanced AI models trained on medical datasets',
+        instantResults: 'Instant Results',
+        resultsDesc: 'Get analysis results in seconds, not hours',
+        howItWorks: 'How It Works',
+        step1: 'Describe Symptoms',
+        step1Desc: 'Tell us about your symptoms in your own words',
+        step2: 'AI Analysis',
+        step2Desc: 'Our AI analyzes your input using medical knowledge',
+        step3: 'Get Insights',
+        step3Desc: 'Receive detailed analysis and recommendations',
+        disclaimer: 'Important Notice',
+        disclaimerText: 'This tool is for informational purposes only and does not replace professional medical advice. Always consult with healthcare professionals for medical concerns.',
+        chooseAnalysis: 'Choose Analysis Type',
+        chooseDesc: 'Select the type of medical analysis you need',
+        analyzeSymptoms: 'Analyze Symptoms',
+        analyzeSkin: 'Analyze Skin Condition'
+      },
+      ar: {
+        title: 'مساعد الذكاء الاصطناعي الطبي',
+        subtitle: 'تحليل صحي ذكي',
+        welcome: 'مرحباً بك في مساعد الذكاء الاصطناعي الطبي',
+        description: 'تحليل صحي متقدم مدعوم بالذكاء الاصطناعي للأعراض والحالات الجلدية',
+        getStarted: 'ابدأ الآن',
+        nextPage: 'الصفحة التالية',
+        features: 'المميزات',
+        symptomAnalysis: 'تحليل الأعراض',
+        symptomDesc: 'اوصف أعراضك بلغة طبيعية واحصل على رؤى مدعومة بالذكاء الاصطناعي',
+        skinAnalysis: 'تحليل الجلد',
+        skinDesc: 'ارفع صور الحالات الجلدية للحصول على تحليل مفصل بالذكاء الاصطناعي',
+        multilingualSupport: 'دعم متعدد اللغات',
+        multilingualDesc: 'دعم كامل للغتين الإنجليزية والعربية',
+        securePrivate: 'آمن وخاص',
+        secureDesc: 'بياناتك الصحية محمية بأمان على مستوى المؤسسات',
+        highAccuracy: 'دقة عالية',
+        accuracyDesc: 'نماذج ذكاء اصطناعي متقدمة مدربة على مجموعات بيانات طبية',
+        instantResults: 'نتائج فورية',
+        resultsDesc: 'احصل على نتائج التحليل في ثوانٍ وليس ساعات',
+        howItWorks: 'كيف يعمل',
+        step1: 'اوصف الأعراض',
+        step1Desc: 'أخبرنا عن أعراضك بكلماتك الخاصة',
+        step2: 'تحليل الذكاء الاصطناعي',
+        step2Desc: 'يحلل الذكاء الاصطناعي مدخلاتك باستخدام المعرفة الطبية',
+        step3: 'احصل على الرؤى',
+        step3Desc: 'تلقى تحليلاً مفصلاً وتوصيات',
+        disclaimer: 'إشعار مهم',
+        disclaimerText: 'هذه الأداة لأغراض إعلامية فقط ولا تحل محل المشورة الطبية المهنية. استشر دائماً أخصائيي الرعاية الصحية للمخاوف الطبية.',
+        chooseAnalysis: 'اختر نوع التحليل',
+        chooseDesc: 'اختر نوع التحليل الطبي الذي تحتاجه',
+        analyzeSymptoms: 'تحليل الأعراض',
+        analyzeSkin: 'تحليل الحالة الجلدية'
+      }
+    };
+
+    // Simple page management
+    const pages = {
+      home: document.getElementById('homePage'),
+      choose: document.getElementById('choosePage'),
+      symptoms: document.getElementById('symptomsPage'),
+      skin: document.getElementById('skinPage')
+    };
+
+    let currentLang = 'en';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('welcome').textContent = t.welcome;
+      document.getElementById('description').textContent = t.description;
+      document.getElementById('getStarted').textContent = t.getStarted + ' →';
+      document.getElementById('featuresTitle').textContent = t.features;
+      document.getElementById('feat1').textContent = t.symptomAnalysis;
+      document.getElementById('feat1Desc').textContent = t.symptomDesc;
+      document.getElementById('feat2').textContent = t.skinAnalysis;
+      document.getElementById('feat2Desc').textContent = t.skinDesc;
+      document.getElementById('feat3').textContent = t.multilingualSupport;
+      document.getElementById('feat3Desc').textContent = t.multilingualDesc;
+      document.getElementById('howItWorks').textContent = t.howItWorks;
+      document.getElementById('step1').textContent = t.step1;
+      document.getElementById('step1Desc').textContent = t.step1Desc;
+      document.getElementById('step2').textContent = t.step2;
+      document.getElementById('step2Desc').textContent = t.step2Desc;
+      document.getElementById('step3').textContent = t.step3;
+      document.getElementById('step3Desc').textContent = t.step3Desc;
+      document.getElementById('disclaimerTitle').textContent = t.disclaimer;
+      document.getElementById('disclaimerText').textContent = t.disclaimerText;
+
+      // Choose page
+      document.getElementById('chooseTitle').textContent = t.chooseAnalysis;
+      document.getElementById('chooseDesc').textContent = t.chooseDesc;
+      document.getElementById('cardSymTitle').textContent = t.analyzeSymptoms;
+      document.getElementById('cardSymDesc').textContent = t.symptomDesc;
+      document.getElementById('cardSkinTitle').textContent = t.analyzeSkin;
+      document.getElementById('cardSkinDesc').textContent = t.skinDesc;
+
+      // Symptom page labels
+      document.getElementById('symSubmit').textContent = t.analyzeSymptoms;
+
+      // adjust direction
+      if (lang === 'ar') {
+        document.documentElement.lang = 'ar';
+        document.body.classList.add('rtl');
+      } else {
+        document.documentElement.lang = 'en';
+        document.body.classList.remove('rtl');
+      }
+    }
+
+    function showPage(key) {
+      Object.values(pages).forEach(el => el.classList.add('hidden'));
+      pages[key].classList.remove('hidden');
+    }
+
+    // initial
+    setLang('en');
+    showPage('home');
+
+    // controls
+    document.getElementById('lang').addEventListener('change', (e) => setLang(e.target.value));
+    document.getElementById('toChoose').addEventListener('click', () => showPage('choose'));
+    document.getElementById('getStarted').addEventListener('click', () => showPage('choose'));
+    document.getElementById('toSymptoms').addEventListener('click', () => showPage('symptoms'));
+    document.getElementById('toSkin').addEventListener('click', () => showPage('skin'));
+    document.getElementById('backHome').addEventListener('click', () => showPage('home'));
+    document.getElementById('symBack').addEventListener('click', () => showPage('choose'));
+    document.getElementById('skinBack').addEventListener('click', () => showPage('choose'));
+
+    // Symptom analyzer (simulated)
+    document.getElementById('symSubmit').addEventListener('click', () => {
+      const text = document.getElementById('symInput').value.trim();
+      const resultWrap = document.getElementById('symResult');
+      const resultContent = document.getElementById('symResultContent');
+      if (!text) {
+        alert(currentLang === 'ar' ? 'من فضلك اكتب الأعراض' : 'Please enter symptoms');
+        return;
+      }
+      // simulated analysis - in a real app call your backend/AI model
+      resultContent.innerHTML = '';
+      const sentences = text.split(/[.,\\n]/).filter(Boolean).slice(0,5);
+      const summary = sentences.map(s => `• ${s.trim()}`).join('<br>');
+      resultContent.innerHTML = `<p class="mb-2">${currentLang === 'ar' ? 'ملخص سريع' : 'Quick summary'}:</p><div>${summary}</div><hr class="my-3"><p><strong>${currentLang === 'ar' ? 'ملاحظة' : 'Note'}:</strong> ${currentLang === 'ar' ? 'هذه نتيجة محاكاة فقط. استشر الطبيب.' : 'This is a simulated result for demo purposes only.'}</p>`;
+      resultWrap.classList.remove('hidden');
+    });
+
+    document.getElementById('symClear').addEventListener('click', () => {
+      document.getElementById('symInput').value = '';
+      document.getElementById('symResult').classList.add('hidden');
+    });
+
+    // Image preview + simulated analysis
+    document.getElementById('imageInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const preview = document.getElementById('preview');
+      const previewWrap = document.getElementById('previewWrap');
+      preview.src = url;
+      previewWrap.classList.remove('hidden');
+      // simulated analysis
+      const analysis = document.getElementById('imgAnalysis');
+      const text = document.getElementById('imgAnalysisText');
+      text.textContent = (currentLang === 'ar') ? 'تحليل مبسط: تشخيص محتمل - احمرار طفيف. يُنصح باستشارة مختص.' : 'Simulated analysis: possible mild inflammation detected. Consult a specialist.';
+      analysis.classList.remove('hidden');
+    });
+
+    // small UX: change language selector when setLang called programmatically
+    document.getElementById('lang').addEventListener('change', (e) => {
+      // already handled in setLang
+    });
+
+    // allow switching language programmatically (example if you want to set Arabic by default)
+    // setLang('ar');
+  </script>
+</body>
+</html>
